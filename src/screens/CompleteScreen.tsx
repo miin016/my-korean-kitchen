@@ -1,12 +1,21 @@
-import { House, RotateCcw } from 'lucide-react';
+import { ArrowRight, House, RotateCcw } from 'lucide-react';
 import { Button } from '../components/Button';
 import type { Lesson } from '../data/types';
 import type { Mode } from '../hooks/useScreen';
 
-type Props = { lesson: Lesson; mode: Mode; onReview: () => void; onHome: () => void };
+type Props = {
+  lesson: Lesson;
+  /** 다음 레슨. 마지막 레슨이면 없습니다. */
+  nextLesson?: Lesson;
+  mode: Mode;
+  onNextLesson: (lessonId: string) => void;
+  onReview: () => void;
+  onHome: () => void;
+};
 
-export function CompleteScreen({ lesson, mode, onReview, onHome }: Props) {
+export function CompleteScreen({ lesson, nextLesson, mode, onNextLesson, onReview, onHome }: Props) {
   const isLearn = mode === 'learn';
+  const showNext = isLearn && nextLesson !== undefined;
   return (
     <div className="mx-auto grid min-h-dvh max-w-xl content-center gap-7 px-5 py-8 text-center">
       <div className="flex justify-center -space-x-5">
@@ -29,6 +38,11 @@ export function CompleteScreen({ lesson, mode, onReview, onHome }: Props) {
             ? `Great job! You can now say ${lesson.sentences.length} sentences in Korean.`
             : `Great job! You reviewed ${lesson.sentences.length} sentences.`}
         </p>
+        {isLearn && !nextLesson && (
+          <p className="mt-2 text-xl font-bold text-carrot">
+            This is the last lesson of the beginner course.
+          </p>
+        )}
       </div>
 
       <ul className="grid gap-2 rounded-3xl border border-line bg-white p-5 text-left">
@@ -46,7 +60,13 @@ export function CompleteScreen({ lesson, mode, onReview, onHome }: Props) {
       </ul>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Button onClick={onHome} className="sm:order-2">
+        {showNext && (
+          <Button onClick={() => onNextLesson(nextLesson.lessonId)} className="sm:col-span-2">
+            Next: {nextLesson.lessonTitle}
+            <ArrowRight aria-hidden className="size-6 shrink-0" />
+          </Button>
+        )}
+        <Button variant={showNext ? 'outline' : 'primary'} onClick={onHome} className="sm:order-2">
           <House aria-hidden className="size-6" />
           Back to home
         </Button>

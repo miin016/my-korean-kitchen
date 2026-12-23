@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { findLesson, lessons } from './data/lessons';
+import { findLesson, findNextLesson, lessons } from './data/lessons';
 import { useScreen, type Mode } from './hooks/useScreen';
 import { CompleteScreen } from './screens/CompleteScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -83,7 +83,9 @@ export function App() {
         return (
           <CompleteScreen
             lesson={lesson}
+            nextLesson={findNextLesson(lessonId)}
             mode={screen.mode}
+            onNextLesson={(nextId) => openLesson('learn', nextId)}
             onReview={() => openLesson('review', lessonId)}
             onHome={goHome}
           />

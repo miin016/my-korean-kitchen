@@ -33,6 +33,7 @@ export function LessonPickerScreen({ mode, onPick, onHome }: Props) {
               <img
                 src={lesson.sentences[0].image.src}
                 alt=""
+                loading="lazy"
                 className="size-20 shrink-0 rounded-2xl object-cover"
               />
               <span>
