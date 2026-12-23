@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* 앱 전체에서 쓰는 색상입니다. 여기 값만 바꾸면 모든 화면에 적용됩니다. */
+@theme {
+  --font-sans:
+    'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic',
+    system-ui, sans-serif;
+
+  --color-cream: #fdf8ee;
+  --color-rice: #f5ead6;
+  --color-line: #e4d6bc;
+
+  --color-leaf: #1f4a38;
+  --color-leaf-deep: #163629;
+  --color-leaf-soft: #e4ede3;
+
+  --color-carrot: #bf4f0b;
+  --color-carrot-deep: #9d3f06;
+  --color-carrot-soft: #fce6d3;
+
+  --color-ink: #26221b;
+  --color-ink-soft: #655c4d;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 한국어 문장이 단어 중간에서 줄바꿈되지 않게 합니다. */
+  :lang(ko) {
+    word-break: keep-all;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-carrot);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
